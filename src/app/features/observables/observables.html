@@ -1,0 +1,57 @@
+<div class="examples">
+
+    <section class="cold-example">
+        <h3>Cold Observable</h3>
+        <p>Cada clique gera um número novo, porque a função só roda quando você se inscreve.</p>
+        <p>Cria vários observables independentes.</p>
+        <button mat-flat-button (click)="subscribeCold()">Inscrever-se</button>
+        <ul>
+            @for (linha of coldLog; track linha) {
+            <li>{{ linha }}</li>
+            }
+        </ul>
+    </section>
+
+    <section class="hot-example">
+        <h3>Hot Observable</h3>
+        <p>O valor ({{ randomNumber }}) já foi gerado quando a página carregou. Clicando várias vezes, o valor mostrado
+            é sempre o mesmo.</p>
+        <button mat-flat-button (click)="subscribeHot()">Inscrever-se</button>
+        <ul>
+            @for (linha of hotLog; track linha) {
+            <li>{{ linha }}</li>
+            }
+        </ul>
+    </section>
+
+    <section class="subject-example">
+        <h3>Subject</h3>
+        <p>Faça o Inscrito A entrar, emita um valor, depois faça o Inscrito B entrar e emita outro valor. Repare que o B
+            nunca vê os valores emitidos antes de ele entrar.</p>
+
+        <button mat-flat-button (click)="emitSubject()">Emitir valor</button>
+
+        <div class="subject-people">
+            <div class="person">
+                <h4>Inscrito A</h4>
+                <button mat-flat-button [disabled]="inscritoAAtivo" (click)="entrarInscritoA()">Entrar</button>
+                <ul>
+                    @for (linha of logInscritoA; track linha) {
+                    <li>{{ linha }}</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="person">
+                <h4>Inscrito B</h4>
+                <button mat-flat-button [disabled]="inscritoBAtivo" (click)="entrarInscritoB()">Entrar</button>
+                <ul>
+                    @for (linha of logInscritoB; track linha) {
+                    <li>{{ linha }}</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
